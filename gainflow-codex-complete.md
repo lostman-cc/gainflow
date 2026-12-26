@@ -4,7 +4,7 @@
 
 Gainflow is a personal, self-hosted web GUI for rsgain, made for Unraid and a trusted local network. It measures the loudness of a music library and writes, removes and restores ReplayGain tags. It never changes the audio itself.
 
-- **State:** v0.1.0 released on 2026-12-26 (tag, Docker images, GitHub release). All planned features and the UI redesign are done.
+- **State:** v0.1.0 released on 2026-12-26 (tag, Docker images, GitHub release); v0.1.1 is prepared but not released. All planned features and the UI redesign are done.
 - **Shape:** one Docker container; FastAPI, SQLite, rsgain (read-only) and Mutagen; vanilla frontend with local assets.
 - **Main workflow:** choose folders or tracks → choose a profile → Analyze, then Apply gain, or Analyze & Apply in one job.
 - **Safety core:** every write is confirmed, recorded before it happens, read back and restorable.
@@ -174,7 +174,7 @@ A format becomes writable only after round-trip tests prove exact values, untouc
 
 **Pages**
 - **Dashboard** (opening page): loudness and gain charts, coverage, health, formats, next automation, last operations. Read-only. Errors, Skipped, Missing tags and Clipping risk open Library filtered. The average is labelled as an average of tracks, not library loudness.
-- **Library:** folder tree, tag preview, virtualized table with search, status filters and adjustable columns, job progress and Cancel. Checked tracks take priority over folders; changing search, filter or folder clears them. CSV exports every filtered row and protects text cells from spreadsheet formulas. The whole catalog is loaded in the browser.
+- **Library:** folder tree, tag preview, virtualized table with search, status filters and adjustable columns, job progress and Cancel. Checked tracks take priority over folders; changing search, filter or folder clears them. The status filter lists only statuses found in the selected folders, ignoring the search text; the active status stays listed even when empty, and "Skipped + unsupported" needs both. CSV exports every filtered row and protects text cells from spreadsheet formulas. The whole catalog is loaded in the browser.
 - **Profiles:** the profile being edited is independent of the one active in Library.
 - **Automations:** own folder tree, server time beside the title.
 - **History** (up to 1900 px): job list, summary and Restore, settings used, files with values before → after. Its progress panel also has Cancel. A second tab lists automation events.
@@ -191,7 +191,6 @@ A format becomes writable only after round-trip tests prove exact values, untouc
 ## Open items
 
 - **RAM use after large scans** (issue #5): not started.
-- **Library filter menu showing only entries with matching files** (issue #6): not started; Library is final, so agree on the design first.
 - **MP3 with data after the audio** (APEv2 without ID3v1, Lyrics3, plain text) fails with "Audio decode failed" although the audio is intact, because of the strict check in `rsgain-read.patch`. Not confirmed as the cause of the 16 errors in the owner's Unraid test.
 - **Ideas only:** manual per-track gain that later scans keep; FFmpeg audio processing.
 - **Not verified:** a real power loss during a write, music on a network share, how each player applies the tags, and most of the current UI in an automated browser test.

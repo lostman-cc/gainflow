@@ -56,7 +56,7 @@ services:
 
 Adjust these values if needed:
 
-- **Music folder:** change only `source`, with the exact name (capital letters matter). Leave `target: /music` unchanged. The folder must already exist, otherwise the stack does not start.
+- **Music folder:** change only `source` and use the exact name, including capital letters. Leave `target: /music` unchanged. The folder must already exist, otherwise the stack does not start.
 - **Sign in:** `LOGIN_USER` and `LOGIN_PASSWORD`. The web interface stays locked until you replace `change-me`. Keep the quotes and write `$` as `$$`. Without HTTPS the password crosses your network unencrypted, so do not reuse an important one.
 - **Time zone:** `TZ`, used by automations.
 - **User:** `PUID` and `PGID`; `99:100` is the Unraid default. Elsewhere, use your own UID and GID.
@@ -110,15 +110,15 @@ Reference loudness and range tags written by other programs are left untouched, 
 
 Non-audio files and macOS `._*` files are ignored. Links are never followed; a link named like an audio file prevents album gain for that folder.
 
-Changes are detected by file size and modification date. A file edited without changing either is not noticed; use **Full scan** to measure it again.
+Changes are detected by file size and modification date. If an edit changes neither, Gainflow does not notice it; use **Full scan** to measure the file again.
 
 Some files or layouts may be skipped for safety. Check the job results.
 
 ## Analysis errors
 
-An error concerns a single file: the rest of the job continues and the file is not changed. To find the affected files, use the **Error** status filter in **Library** and read the full message in the **Status** column.
+An error affects a single file. Gainflow leaves that file unchanged and continues with the rest of the job. To find the affected files, use the **Error** status filter in **Library** and read the full message in the **Status** column.
 
-Audio is decoded by rsgain. Gainflow uses a build with stricter checks, so that a damaged file is reported instead of getting a wrong gain. For this reason, standard rsgain may accept a file that Gainflow rejects.
+Gainflow decodes audio with a build of rsgain that has stricter checks, so a damaged file is reported instead of getting a wrong gain. Standard rsgain may accept a file that Gainflow rejects.
 
 | Message | Likely cause | What to do |
 |---|---|---|
@@ -155,7 +155,7 @@ After fixing the cause, run **Analyze** again on the affected files. Any other m
 
 Gainflow is a tool for managing files you already have. It provides no music, downloads or streaming. You are solely responsible for your library, including having the legal right to use every file in it. The author does not check, endorse or accept any liability for users' content, including unlicensed or infringing material.
 
-Personal project, created with the assistance of AI. I do not plan to update it, except in case of particular problems.
+This is a personal project, created with the help of AI. I do not plan to update it unless particular problems come up.
 
 It is provided as is, without warranty, support or promised updates. Use at your own risk: to the extent permitted by law, no liability is accepted for data loss, corrupted audio or metadata, or downtime.
 

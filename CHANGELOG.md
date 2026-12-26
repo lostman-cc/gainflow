@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.1.1 (2026-12-26)
+
+### Library
+
+- The status filter lists only statuses that match at least one file in the selected folders.
+
+### Documentation
+
+- README: added a section explaining analysis errors, with causes and fixes, and clarified the wording.
+- Condensed the project specification.
+
 ## v0.1.0 (2026-12-26)
 
 First release.

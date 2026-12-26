@@ -116,6 +116,25 @@ function countCatalogScope() {
   catalogScopeCount = folderScope.size ? rows.reduce((count, row) => count + Number(inFolders(row.path)), 0) : 0;
 }
 
+function matchesStatus(row, status) {
+  if (!status) return true;
+  if (["missing", "risk", "albumSkipped"].includes(status)) return row[status];
+  if (status === "All skipped") return row.label === "Skipped" || row.label === "Unsupported";
+  return row.label === status;
+}
+
+// Offer only statuses found in the selected folders. The active one always stays.
+function syncStatusOptions(data) {
+  const select = byId("status-filter");
+  const shown = data.filter(row => inFolders(row.path));
+  const found = status => shown.some(row => matchesStatus(row, status));
+  for (const option of select.options) {
+    const available = !option.value || option.value === select.value ||
+      (option.value === "All skipped" ? found("Skipped") && found("Unsupported") : found(option.value));
+    option.hidden = option.disabled = !available;
+  }
+}
+
 function filterResults(reset = true) {
   if (!tableReady) return;
   if (reset) {
@@ -126,9 +145,8 @@ function filterResults(reset = true) {
   countCatalogScope();
   const query = byId("filter").value.trim().toLowerCase();
   const status = byId("status-filter").value;
-  const matchesStatus = row => !status || (["missing", "risk", "albumSkipped"].includes(status) ? row[status] : status === "All skipped" ?
-    row.label === "Skipped" || row.label === "Unsupported" : row.label === status);
-  resultTable.setFilter(row => inFolders(row.path) && matchesStatus(row) &&
+  syncStatusOptions(resultTable.getData());
+  resultTable.setFilter(row => inFolders(row.path) && matchesStatus(row, status) &&
     (!query || row.label.toLowerCase().includes(query) || matchesFilter(row, query)));
   controls();
 }
@@ -168,6 +186,7 @@ function render() {
   expandedPath = null;
   if (tableReady) {
     const data = rows.map(detailRow);
+    syncStatusOptions(data);
     measureColumns(data);
     fitTrackColumns(true);
     resultTable.replaceData(data);
