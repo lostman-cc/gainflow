@@ -114,6 +114,29 @@ Changes are detected by file size and modification date. A file edited without c
 
 Some files or layouts may be skipped for safety. Check the job results.
 
+## Analysis errors
+
+An error concerns a single file: the rest of the job continues and the file is not changed. To find the affected files, use the **Error** status filter in **Library** and read the full message in the **Status** column.
+
+Audio is decoded by rsgain. Gainflow uses a build with stricter checks, so that a damaged file is reported instead of getting a wrong gain. For this reason, standard rsgain may accept a file that Gainflow rejects.
+
+| Message | Likely cause | What to do |
+|---|---|---|
+| `Audio decode failed` | Damaged audio, or extra data that is not audio. | Play the file to the end. If it skips or stops, replace it with a good copy. |
+| `Audio decode failed`, with "an APE tag" or "a Lyrics3 tag" | An old-style tag at the end of an MP3 or MP2. The music itself may be fine. | Remove that tag with a tag editor, after checking that the ID3 tag holds the information you need. |
+| `Corrupt audio packet` | Damaged audio data, for example from a faulty copy or disk. | Replace the file. If many files are affected, check the disk. |
+| `Incomplete audio stream` | The audio ends early or its declared length is wrong, often after an interrupted download or copy. | Copy, download or rip the file again. For FLAC, `flac -t file.flac` checks it. |
+| `Unsupported or ambiguous audio stream` | The file contains Opus or more than one audio stream. | Use a file with a single stream in a supported format. |
+| `Unreadable, corrupt or unsafe file (…)` | The file could not be opened or its header is invalid. `PermissionError` in brackets means missing permissions; other names usually mean damage or a wrong extension. | Check the permissions of `PUID:PGID`, then the file and its extension. |
+| `File or engine unavailable` | The file was moved, deleted or became unreadable during the scan, or rsgain could not start. | Check that the file and disk are available. If every file fails, restart the container. |
+| `Incomplete folder listing` | The folder could not be read completely. | Check the folder permissions and the disk. |
+| `Changed before measurement`, `Changed during measurement` | Another program modified the file during the scan. | Wait until it has finished. |
+| `rsgain timeout` | The measurement took more than 30 minutes, usually because of a slow or busy disk. | Try again when the disk is less busy. |
+
+After fixing the cause, run **Analyze** again on the affected files. Any other message comes from rsgain or from the check on its output; if it persists, treat the file as damaged.
+
+**Skipped** and **Unsupported** are not errors: the file has a format, codec or name that Gainflow does not handle, or is a link. **Album gain skipped** means that the album could not be measured as a whole, for example because one of its tracks has an error; the other tracks still get track gain.
+
 ## Recovery
 
 - **History** restores previous tag values, newest change first. Deleting history removes this option.
@@ -132,10 +155,12 @@ Some files or layouts may be skipped for safety. Check the job results.
 
 Gainflow is a tool for managing files you already have. It provides no music, downloads or streaming. You are solely responsible for your library, including having the legal right to use every file in it. The author does not check, endorse or accept any liability for users' content, including unlicensed or infringing material.
 
+Personal project, created with the assistance of AI. I do not plan to update it, except in case of particular problems.
+
+It is provided as is, without warranty, support or promised updates. Use at your own risk: to the extent permitted by law, no liability is accepted for data loss, corrupted audio or metadata, or downtime.
+
+
 ## License
 
 [GPL-3.0-only](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Personal project, created with the assistance of AI. I do not plan to update it, except in case of particular problems.
-
-It is provided as is, without warranty, support or promised updates. Use at your own risk: to the extent permitted by law, no liability is accepted for data loss, corrupted audio or metadata, or downtime.

@@ -6,7 +6,7 @@
 ### Documentation
 - README is the project overview, installation, limitations and future possibilities. After initial creation, do not modify it without explicit request; preserve structure and unrelated content. Update CHANGELOG for releases, not routine development noise. Document only information useful for maintenance or decisions; avoid duplicate documents and routine verification logs. Date retained audits/plans.
 
-- **Gainflow specification and tracker:** read `gainflow-codex-complete.md` before implementing, resuming, verifying or changing a requirement. Follow its execution contract, ticket dependencies (§15) and checkpoint procedure (§16); persist progress in the same file automatically.
+- **Gainflow specification:** read `gainflow-codex-complete.md` at the start of every session, before any other work, whatever the request. It describes the current state: when a change makes part of it untrue or incomplete, update the section concerned in the same task, following its "Keeping this file current" rules, instead of appending a log entry.
 
 ### Project changes
 - Prefer the simplest solution that meets the request. No unrelated refactoring, layout/text/behavior changes, speculative abstractions or features. Report unrelated problems separately. No commit, push, deploy or publication without permission. Work directly in local source with standard Codex tools, not automatic site generation tools.
