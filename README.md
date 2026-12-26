@@ -28,13 +28,13 @@ Requires Docker Compose on Linux x86_64. You only need this file; it downloads a
 ```yaml
 services:
   gainflow:
-    image: ghcr.io/iltossico/gainflow:latest
+    image: ghcr.io/lostman-cc/gainflow:latest
     container_name: Gainflow
     # Starts as root only to set up appdata, then runs as PUID:PGID.
     user: "0:0"
     restart: unless-stopped
     labels:
-      net.unraid.docker.icon: https://raw.githubusercontent.com/IlTossico/gainflow/main/docs/images/icon.png
+      net.unraid.docker.icon: https://raw.githubusercontent.com/lostman-cc/gainflow/main/docs/images/icon.png
       net.unraid.docker.webui: http://[IP]:[PORT:8472]/
     environment:
       PUID: 99

@@ -4,7 +4,7 @@
 
 Gainflow is a personal, self-hosted web GUI for rsgain, made for Unraid and a trusted local network. It measures the loudness of a music library and writes, removes and restores ReplayGain tags. It never changes the audio itself.
 
-- **State:** v0.1.0 released on 2026-12-26 (tag, Docker images, GitHub release); v0.1.1 is prepared but not released. All planned features and the UI redesign are done.
+- **State:** v0.1.1 released on 2026-12-26 (tag, Docker images, GitHub release). All planned features and the UI redesign are done.
 - **Shape:** one Docker container; FastAPI, SQLite, rsgain (read-only) and Mutagen; vanilla frontend with local assets.
 - **Main workflow:** choose folders or tracks → choose a profile → Analyze, then Apply gain, or Analyze & Apply in one job.
 - **Safety core:** every write is confirmed, recorded before it happens, read back and restorable.
@@ -182,7 +182,7 @@ A format becomes writable only after round-trip tests prove exact values, untouc
 
 ## Packaging and release
 
-- GitHub Actions builds `ghcr.io/iltossico/gainflow`. A push to `main` that touches the application **publishes `latest` automatically**; a `v*` tag publishes that version; a manual run on another branch publishes `test`.
+- GitHub Actions builds `ghcr.io/lostman-cc/gainflow`. A push to `main` that touches the application **publishes `latest` automatically**; a `v*` tag publishes that version; a manual run on another branch publishes `test`.
 - `sources.Dockerfile` publishes a matching `-sources` image first, to meet the GPL source obligations. Keep that order.
 - The README snippet is what users install. It starts as root only to give `/config` to `PUID:PGID` (default 99:100, not recursive), then drops privileges. Keep the long bind with `create_host_path: false` for music: the short form makes Docker create a missing folder as a new share.
 - `compose.yaml` and `.env.example` build from source for local work and run as `GAINFLOW_USER`.
